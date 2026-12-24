@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>A gift for you · Olfactory NYC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:24px 16px;text-align:center;overflow-x:hidden}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+main{position:relative;z-index:1;width:100%;max-width:420px;padding:36px 28px 32px;animation:rise .9s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){main{animation:none}}
+
+body{background:radial-gradient(circle at 50% 0,#2f4a3d,#14241d 70%);color:#171715;font-family:'Inter',system-ui,sans-serif}
+main{background:#f6f3ec;box-shadow:0 30px 70px rgba(0,0,0,.45);padding:20px 20px 36px}
+main::before{content:"";position:absolute;inset:10px;border:1px solid #171715;pointer-events:none}
+header{background:#1d3529;color:#fff;height:84px;display:flex;align-items:center;justify-content:center}
+header img{width:220px;max-width:75%;height:auto}
+header span{font-weight:600;letter-spacing:.34em;text-transform:uppercase}
+.eyebrow{margin-top:22px;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:#6b675e}
+svg{display:block;width:150px;margin:20px auto 18px}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(1.9rem,8.8vw,2.4rem);line-height:1.08}
+hr{border:0;border-top:1px solid #171715;width:48px;margin:22px auto}
+.msg{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.8rem;color:#8c2f2b}
+.from{margin-top:14px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
+
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+  <header>
+    <img src="https://www.olfactorynyc.com/cdn/shop/files/logo-white.svg?v=1720521427&amp;width=400" alt="Olfactory NYC" onerror="this.outerHTML='<span>Olfactory NYC</span>'">
+  </header>
+  <p class="eyebrow">A holiday gift for you</p>
+  <svg viewBox="0 0 160 200" role="img" aria-label="A perfume bottle with a sprig of holly">
+    <rect x="62" y="18" width="36" height="34" rx="2" fill="#171715"/>
+    <rect x="68" y="52" width="24" height="12" fill="#b9b3a6"/>
+    <rect x="30" y="64" width="100" height="128" rx="10" fill="#dfe9e6" stroke="#171715" stroke-width="2"/>
+    <rect x="37" y="71" width="9" height="114" rx="4" fill="#fff" opacity=".7"/>
+    <rect x="48" y="100" width="64" height="58" fill="#fff" stroke="#171715"/>
+    <text x="80" y="124" text-anchor="middle" font-size="11" font-family="Georgia,serif" font-style="italic" fill="#171715">your scent</text>
+    <line x1="62" y1="134" x2="98" y2="134" stroke="#171715"/>
+    <text x="80" y="148" text-anchor="middle" font-size="7" letter-spacing="2" font-family="Georgia,serif" fill="#171715">2026</text>
+    <path d="M96 60c12-20 30-20 40-14-8 4-6 10-14 12-8 1-12 8-26 2z" fill="#2f5a41"/>
+    <path d="M94 60c-2-22 10-32 22-34-2 8 4 12-2 20-5 7-6 14-20 14z" fill="#3d7152"/>
+    <circle cx="94" cy="60" r="6" fill="#a3332e"/><circle cx="103" cy="65" r="5" fill="#8c2f2b"/>
+  </svg>
+  <h1>Custom perfume,<br>created by you</h1>
+  <hr>
+  <p class="msg">Merry Christmas!</p>
+  <p class="from">From Nikhil &amp; Neelan</p>
+</main>
+<script>
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c=document.getElementById('snow'),x=c.getContext('2d'),w,h,f=[];
+  function size(){var d=window.devicePixelRatio||1;w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0)}
+  size();addEventListener('resize',size);
+  for(var i=0;i<70;i++)f.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+.8,s:Math.random()*.6+.25,p:Math.random()*6});
+  (function draw(){
+    x.clearRect(0,0,w,h);x.fillStyle='rgba(255,255,255,.8)';
+    f.forEach(function(k){
+      k.y+=k.s;k.p+=.01;k.x+=Math.sin(k.p)*.3;
+      if(k.y>h+4){k.y=-4;k.x=Math.random()*w}
+      x.beginPath();x.arc(k.x,k.y,k.r,0,7);x.fill();
+    });
+    requestAnimationFrame(draw);
+  })();
+})();
+</script>
+</body>
+</html>
